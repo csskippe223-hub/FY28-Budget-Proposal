@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FY28 Budget Proposal - Denton Fire Department</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a department form people fill in and Command Staff review
+   IDEA a fire apparatus: charcoal body, engine-red panels, gold-leaf lettering and pinstripes
+   PICTURE the live totals panel (line item, level of service, supplementals, grand total) beside the form
+   COLOUR charcoal ground, warm white ink, engine red #c8102e leading, gold leaf #d4a937 for totals and rules
+   TYPE Oswald (apparatus lettering) for headings + Public Sans for text
+   LAYOUT laptop: form column + sticky totals panel at right; phone: one column, slim sticky total bar at bottom */
+:root{color-scheme:dark;--bg:#121314;--panel:#1b1c1e;--ink:#f2efe8;--mut:#aaa69d;--line:#36373b;--soft:#232427;--red:#c8102e;--redtx:#ff5a5f;--redbg:#3a1118;--gold:#d4a937;--goldtx:#f0cf6a;--amber:#2c2412;--ok:#6fd39a;--field:#0e0f10}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.top{background:linear-gradient(180deg,#d01530,#a50d24);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 26px) max(5vw,16px,env(safe-area-inset-right,0px)) 22px max(5vw,16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--gold);box-shadow:0 5px 0 #121314,0 7px 0 var(--gold)}
+.top .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:18px;align-items:center}
+.brand svg{width:68px;height:68px;flex:none}
+.top h1{font:700 clamp(30px,4.4vw,48px)/1.02 Oswald,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin:0 0 6px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.top p{margin:0;color:#ffe9b0;font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs[hidden]{display:none}
+.tabs button{background:rgba(0,0,0,.2);color:#fff;border:1.5px solid var(--gold);border-radius:6px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1a1405}
+.wrap{max-width:1240px;margin:auto;padding:34px max(5vw,16px,env(safe-area-inset-right,0px)) 96px max(5vw,16px,env(safe-area-inset-left,0px));display:grid;gap:32px}
+@media(min-width:1060px){.wrap.form{grid-template-columns:minmax(0,1fr) 350px}.side{position:sticky;top:16px;align-self:start}.bar{display:none!important}}
+@media(max-width:1059px){.side{display:none}}
+@media(min-width:1060px){.mobile-actions{display:none}}
+.mobile-actions{max-width:440px}
+section>p{max-width:72ch}
+section{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;padding:18px clamp(14px,2.4vw,26px) 24px;margin-bottom:28px}
+h2{font:600 24px/1.15 Oswald,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px;display:flex;gap:12px;align-items:center}
+h2 .n{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);border:2px solid var(--gold);color:#fff;font-size:18px;flex:none}
+h3{font:600 18px/1.25 Oswald,Impact,sans-serif;letter-spacing:.02em;margin:22px 0 6px;color:var(--goldtx)}
+.hint{color:var(--mut);margin:0 0 12px;max-width:70ch}
+.hint b{color:var(--ink)}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+label.f small{font-weight:400;color:var(--mut);display:block}
+input,textarea,select{font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);background:var(--field);border:1px solid #45464b;border-radius:6px;padding:9px 10px;width:100%}
+input::placeholder,textarea::placeholder{color:#6f6c66}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+input:disabled,textarea:disabled,select:disabled{background:var(--soft);color:var(--ink);opacity:1}
+textarea{min-height:92px;resize:vertical}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 20px}
+.scroll{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;text-align:left;color:#fff;background:#7d0a1c;font-weight:700;padding:8px 6px;border-bottom:2px solid var(--gold);vertical-align:bottom;letter-spacing:.02em}
+td{padding:4px;border-bottom:1px solid var(--line);vertical-align:top}
+td input,td textarea,td select{padding:7px 8px}
+td textarea{min-height:40px}
+tr.tot td{background:var(--amber);color:var(--goldtx);font-weight:700;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:10px 8px}
+td.calc{padding:10px 8px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.neg{color:var(--redtx)}.pos{color:var(--ok)}
+.x{background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;width:36px;height:38px;border-radius:6px}
+.x:hover{background:var(--soft);color:var(--redtx)}
+.btn{font-family:inherit;font-weight:600;font-size:15px;line-height:1;border-radius:6px;padding:11px 16px;min-height:44px;cursor:pointer;border:1.5px solid #5a5b60;background:var(--soft);color:var(--ink)}
+.btn:hover{border-color:var(--gold)}
+.btn.p{background:var(--red);border-color:var(--gold);color:#fff}
+.btn.p:hover{background:#de1636}
+.btn:disabled{opacity:.5;cursor:default}
+.add{margin-top:6px;border-style:dashed;border-color:var(--gold);color:var(--goldtx);background:transparent}
+.radio{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.radio input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--red)}
+.sup{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:4px 18px 18px;margin:18px 0;background:#151617}
+.sup header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wc{font-size:13px;color:var(--mut);text-align:right;margin-top:4px}.wc.over{color:var(--redtx)}
+.side .card{border:1px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--panel)}
+.side .card h3{margin:0;padding:12px 16px;background:var(--red);color:#fff;font-size:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row span:last-child{white-space:nowrap;font-weight:600}
+.row.hd{background:var(--soft);color:var(--goldtx);font:600 13px/1.2 Oswald,Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:8px 16px}
+.row.ind{font-size:14px;padding:8px 14px}.row.ind span:first-child{padding-left:6px;overflow-wrap:anywhere}
+.row.g{background:var(--amber);color:var(--goldtx);font-size:19px;font-weight:800;border-top:2px solid var(--gold)}
+.actions{display:grid;gap:8px;margin-top:14px}
+.status{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.5em}
+.pill{display:inline-block;font:700 12px/1 "Public Sans",sans-serif;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.3);color:#fff;letter-spacing:.03em}
+.pill.sub{background:var(--gold);color:#1a1405}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#0b0b0c;border-top:3px solid var(--red);display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));z-index:5}
+.bar b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--goldtx)}
+.ro .x,.ro .add,.ro .rowadd{display:none}
+.review{border:2px solid var(--gold);border-radius:8px;padding:6px 18px 18px;margin-bottom:28px;background:var(--redbg)}
+details summary{cursor:pointer;font-weight:600;padding:8px 0;color:var(--goldtx)}
+.list td{padding:10px 8px;vertical-align:middle}
+.list tr:hover td{background:var(--soft)}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:8px;color:var(--mut);text-align:center}
+@media(max-width:600px){table{font-size:14px}th,td{padding:4px 3px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;display:grid;grid-template-columns:7.5em 1fr;gap:8px;align-items:center}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mut);font-weight:600}.stack tr.tot td{display:flex;justify-content:space-between}.brand svg{width:52px;height:52px}}
+.status:not(:empty){background:#f0cf6a;color:#1a1405;font-weight:700;font-size:15px;padding:12px 14px;border-radius:6px;border-left:6px solid var(--red);box-shadow:0 0 0 2px rgba(240,207,106,.35)}
+.warn{background:#f0cf6a;color:#1a1405;font-weight:600;padding:14px max(5vw,16px);border-bottom:3px solid var(--red);text-align:center}
+.warn b{font-weight:800}
+.acctbox{background:#3a1118;border:2px solid #ff5a5f;border-radius:8px;padding:2px 14px 14px;margin:10px 0 14px}
+.acctbox.ok{background:#14261b;border-color:#3f9c63}
+.acctbox label.f{margin-top:10px}
+.acctbox .req{color:#ff8a8d;font-weight:800;margin-left:6px}
+.acctbox.ok .req{color:#6fd39a}
+.acctbox input.acct{font-size:18px;font-weight:700;border:2px solid #ff5a5f;background:#0e0f10}
+.acctbox.ok input.acct{border-color:#3f9c63}
+tr.why td{padding:0 4px 12px;border-bottom:1px solid var(--line)}
+tr.why+tr td,tbody tr:not(.why):not(.tot) td{border-bottom:0}
+.whyin{margin-left:28px;padding-left:12px;border-left:3px solid var(--gold);display:grid;gap:4px}
+.whyin label{font-size:13px;font-weight:600;color:var(--goldtx)}
+.whyin label small{color:var(--mut);font-weight:400}
+.whyin textarea{min-height:38px}
+@media(max-width:600px){.stack tr.why td{display:block}.stack tr.why td::before{content:none}.whyin{margin-left:8px}}
+.file{display:inline-flex;align-items:center;justify-content:center}
+.guide{background:#151617;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:6px;padding:2px 16px 8px;margin:4px 0 16px}
+.guide summary{font:600 15px/1.2 Oswald,Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--goldtx);padding:10px 0 6px}
+.guide p,.guide li{color:#dcd8cf;max-width:none}.guide b{color:#fff}.guide ul,.guide ol{margin:4px 0 8px;padding-left:20px}.guide li{margin-bottom:4px}
+.guide .g{color:var(--goldtx);font-weight:700}
+.gex{border-left:3px solid var(--gold);background:var(--amber);padding:8px 12px;margin:8px 0;border-radius:0 6px 6px 0;color:#e8e2d2}
+.gex b{color:var(--goldtx)}
+.gnote{background:var(--redbg);border:1.5px solid var(--redtx);border-radius:6px;padding:8px 12px;margin:8px 0}
+.gnote b{color:#ff8a8d}
+.steps{counter-reset:s;list-style:none;padding:0!important}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;font-size:13px;display:grid;place-items:center}
+.folder{display:inline-block;font-weight:800;color:#1a1405;background:var(--goldtx);padding:1px 7px;border-radius:4px}
+section.final{border-top-color:var(--gold);background:linear-gradient(180deg,#24191b,#1b1c1e)}
+#print{display:none}
+@media print{body{background:#fff;color:#111}.top,#app,.bar{display:none!important}#print{display:block;font:12pt/1.45 Arial,sans-serif;color:#111}#print h1{color:#b3121b;font-family:Arial,sans-serif}#print h2,#print h3{font-family:Arial,sans-serif;text-transform:none;letter-spacing:0;display:block;color:#111}#print h2{font-size:16pt}#print h3{font-size:13pt}#print h2{border-top:3px solid #b3121b;padding-top:6px;margin-top:22px}#print table{border-collapse:collapse;width:100%}#print td,#print th{border:1px solid #999;padding:4px 6px;text-align:left;color:#111;background:#fff}#print th{background:#f3e3e5}#print .r{text-align:right}#print tr.t td{background:#fff3cf;font-weight:bold}}
+</style>
+</head><body>
+
+<div class="top"><div class="in">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#d4a937" stroke="#7a5a10" stroke-width="1.5"><path d="M50 4 L62 30 L50 40 L38 30 Z"/><path d="M96 50 L70 62 L60 50 L70 38 Z"/><path d="M50 96 L38 70 L50 60 L62 70 Z"/><path d="M4 50 L30 38 L40 50 L30 62 Z"/><path d="M30 30 L50 22 L70 30 L78 50 L70 70 L50 78 L30 70 L22 50 Z"/></g><circle cx="50" cy="50" r="19" fill="#a50d24" stroke="#d4a937" stroke-width="3"/><text x="50" y="56" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="17" fill="#fff">DFD</text></svg>
+  <div><h1>FY28 Program Budget Proposal</h1><p>Denton Fire Department · Reviewed by Chief Hedges, Chief Skipper and Chief Becker</p></div></div>
+</div></div>
+<div class="warn" id="warn" hidden><b>You are viewing a preview.</b> Saving and Save as PDF don't work here. Download this file (in Teams: the "..." menu, then Download), then open it from your Downloads folder in Edge or Chrome.</div>
+<div id="app"></div>
+<div id="print"></div>
+<div class="bar" id="bar"><span>Total FY28 request</span><b id="barTot">$0.00</b></div>
+
+<script>
+{
+const OBJ={1:["Optimize delivery of impactful Fire and EMS response",{"1A":"CPSE/CAAS best practices; 2028 reaccreditation","1B":"90th percentile NFPA 1710 4-minute first-unit arrival","1C":"Design, build and open Fire Station 10 at Landmark","1D":"24/7 EMS Lieutenant; Community Paramedic Program","1E":"CFAI, CAAS and ISO standards; accreditation specialist","1F":"Program metrics reported through annual Program Appraisals","1G":"Out-of-hospital cardiac survival; Community AED program","1H":"Drone-assisted response protocols"}],
+2:["Safety and wellness of DFD personnel",{"2A":"NFPA 1500 annual medicals with behavioral health check-ins","2B":"Full NFPA 1850 implementation (PPE care)","2C":"Texas HB 198 (Wade Cannon Act) cancer screening","2D":"Fitness, wellness and injury prevention in training"}],
+3:["Manage capacity and resources amid community growth",{"3A":"Alternative staffing models (squads, 3-person and peak-time medics)","3B":"10-year capital, fleet and staffing master plan","3C":"Call-type prioritization and tiered response with new CAD","3D":"Quarterly Innovation Tracker","3E":"Staffing (FTE) analysis; over-hire or overtime philosophy"}],
+4:["Enhance Community Risk Reduction",{"4A":"Community Risk Assessment / Standards of Cover","4B":"Targeted CRR campaigns","4C":"Community partnerships for prevention programs","4D":"100% of high-hazard commercial inspections","4E":"Annual loss-reduction benchmarks"}],
+5:["Recruit, develop and retain the workforce",{"5A":"Lateral hiring program","5B":"Engagement surveys, >90% favorable target","5C":"Performance standards for each rank","5D":"2-year promotional exam process"}]};
+const PITCH_WORDS=260;
+const blankAlign=()=>({goal:"",obj:"",how:""});
+const blankItem=()=>({item:"",fy27:"",fy28:"",why:""});
+const blankLine=(k=5)=>({acct:"",items:Array.from({length:k},blankItem)});
+const blankSup=()=>({title:"",rank:"",cost:"",ongoing:"",quote:"",what:"",how:"",appr:"",apprRef:"",align:[blankAlign()],risk:"",pitch:""});
+const blank=()=>({program:"",managers:"",accounts:[{hbu:"",obj:"",sub:""}],lines:[blankLine()],los:{lines:[blankLine(3)],a:"",b:"",c:""},just:{appr:"",apprRef:"",align:[blankAlign()],risk:""},sups:[blankSup()]});
+const DRAFT="fy28-proposal-draft-v2";
+let S=blank(),status="draft",submittedAt=null,ro=false,view="mine",db=null,user=null,uid=null,canEdit=false,openPid=null,lastSaved="";
+const load=d=>{const b=blank();if(!d||!d.lines)return b;const o=Object.assign(b,d);o.los=Object.assign(blank().los,d.los||{});if(!o.los.lines)o.los.lines=[blankLine(3)];o.just=Object.assign(blank().just,d.just||{});return o};
+try{S=load(JSON.parse(localStorage.getItem(DRAFT)||"null"))}catch(e){}
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const n=v=>{const x=parseFloat(String(v??"").replace(/[$,\s]/g,""));return isFinite(x)?x:0};
+const has=v=>String(v??"").trim()!=="";
+const money=v=>(v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const signed=v=>v===0?"$0.00":(v>0?"+":"")+money(v);
+const words=t=>String(t||"").trim().split(/\s+/).filter(Boolean).length;
+const lineTot=L=>{const a=L.items.reduce((s,r)=>s+n(r.fy27),0),b=L.items.reduce((s,r)=>s+n(r.fy28),0);return{f27:a,f28:b,chg:b-a}};
+function totals(s){
+  const sum=(ls)=>ls.map(lineTot).reduce((a,x)=>({f27:a.f27+x.f27,f28:a.f28+x.f28}),{f27:0,f28:0});
+  const m=sum(s.lines),l=sum(s.los.lines);const los=l.f28;
+  const sups=s.sups.map(x=>n(x.cost));const supT=sups.reduce((a,b)=>a+b,0);
+  return{f27:m.f27,f28:m.f28,chg:m.f28-m.f27,l27:l.f27,l28:l.f28,los,newTot:m.f28+los,sups,supT,grand:m.f28+los+supT};
+}
+function getP(o,p){return p.split(".").reduce((a,k)=>a==null?a:a[k],o)}
+function setP(o,p,v){const k=p.split(".");const last=k.pop();const t=k.reduce((a,x)=>a[x],o);t[last]=v}
+const idOf=k=>"f-"+k.replace(/\./g,"-");
+const dis=()=>ro?"disabled":"";
+const inp=(k,ph="",cls="",lab="")=>`<input id="${idOf(k)}" data-k="${k}" type="text" class="${cls}" value="${esc(getP(S,k))}" placeholder="${esc(ph)}" ${lab?`aria-label="${esc(lab)}"`:""} ${dis()}${cls==="num"?' inputmode="decimal"':""}>`;
+const ta=(k,ph="",rows=3,lab="")=>`<textarea id="${idOf(k)}" data-k="${k}" rows="${rows}" placeholder="${esc(ph)}" ${lab?`aria-label="${esc(lab)}"`:""} ${dis()}>${esc(getP(S,k))}</textarea>`;
+const radio=(k,val,label)=>`<label class="radio"><input type="radio" name="${k}" data-k="${k}" value="${val}" ${getP(S,k)===val?"checked":""} ${dis()}><span>${label}</span></label>`;
+const del=(list,i)=>`<button class="x" title="Remove row" aria-label="Remove row" data-del="${list}" data-i="${i}">×</button>`;
+function pitch(k){const w=words(getP(S,k));return `${ta(k,"What you need, what it costs, and why it matters to Denton.",6)}<div class="wc${w>PITCH_WORDS?" over":""}" data-wc="${k}">${w} of about ${PITCH_WORDS} words (2 minutes spoken)</div>`}
+function alignTable(base){
+  const rows=getP(S,base);
+  return `<div class="scroll"><table class="stack"><thead><tr><th style="width:26%">Strategic goal</th><th style="width:30%">Objective</th><th>How this request supports it</th><th></th></tr></thead><tbody>${rows.map((r,i)=>{
+    const g=OBJ[r.goal];
+    return `<tr><td data-l="Goal"><select aria-label="Strategic goal" data-k="${base}.${i}.goal" data-re="1" ${dis()}><option value="">Choose…</option>${Object.keys(OBJ).map(k=>`<option value="${k}" ${r.goal==k?"selected":""}>Goal ${k}: ${esc(OBJ[k][0])}</option>`).join("")}</select></td>
+    <td data-l="Objective"><select aria-label="Objective" data-k="${base}.${i}.obj" ${ro||!g?"disabled":""}><option value="">${g?"Choose…":"Pick a goal first"}</option>${g?Object.entries(g[1]).map(([k,t])=>`<option value="${k}" ${r.obj===k?"selected":""}>${k}: ${esc(t)}</option>`).join(""):""}</select></td>
+    <td data-l="How"><textarea aria-label="How this request supports it" data-k="${base}.${i}.how" rows="2" ${dis()}>${esc(r.how)}</textarea></td><td>${rows.length>1?del(base,i):""}</td></tr>`}).join("")}</tbody></table></div><button class="btn add rowadd" data-add="${base}">+ Add another goal</button>`;
+}
+function apprBlock(base){
+  return `${radio(base+".appr","yes","Yes, it was in our FY26 Program Appraisal.")}${radio(base+".appr","no","No, it was not in the FY26 Program Appraisal.")}
+  ${getP(S,base+".appr")==="no"?`<label class="f" for="${idOf(base+".apprRef")}">Explain why it was not included</label>${inp(base+".apprRef")}`:""}`;
+}
+/* one budget-line table; sec = "lines" (Section 2) or "los.lines" (Section 3) */
+function lineTables(sec){
+  const L2=sec==="lines";const arr=getP(S,sec);
+  return arr.map((L,j)=>{const lt=lineTot(L);const b=`${sec}.${j}`;const tag=L2?"m":"l";
+  return `<div class="sup"><header><h3 data-hd="${b}">${hdName(L,j)}</h3>${arr.length>1&&!ro?`<button class="btn" data-del="${sec}" data-i="${j}">Remove table</button>`:""}</header>
+<div class="acctbox${has(L.acct)?" ok":""}" data-ab="${b}"><label class="f" for="${idOf(b+".acct")}">Program account number <span class="req">* required</span><small>Every table needs its account number so totals are grouped correctly.</small></label>${inp(b+".acct","e.g. 320100.7820.2574104","acct")}</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Budget item</th>${L2?'<th style="width:17%">FY27 amount ($)</th>':""}<th style="width:17%">FY28 ${L2?"proposed":"amount"} ($)</th>${L2?'<th style="width:14%;text-align:right">Change ($)</th>':""}<th style="width:40px"></th></tr></thead><tbody>
+${L.items.map((r,i)=>{const c=n(r.fy28)-n(r.fy27);const any=has(r.fy27)||has(r.fy28);const ph=j===0&&i===0?(L2?["e.g. Calibration gas for air monitors","3000","3300","Vendor price up 10%"]:["e.g. CO detector installation for residences","0","1000","CO detector installation service for residents to reduce CO exposures"]):["","0.00","0.00",""];
+return `<tr><td data-l="Budget item">${inp(`${b}.items.${i}.item`,ph[0],"","Budget item")}</td>${L2?`<td data-l="FY27 ($)">${inp(`${b}.items.${i}.fy27`,ph[1],"num","FY27 amount")}</td>`:""}<td data-l="FY28 ($)">${inp(`${b}.items.${i}.fy28`,ph[2],"num","FY28 proposed amount")}</td>${L2?`<td data-l="Change" class="calc ${c<0?"neg":c>0?"pos":""}" data-chg="${j}-${i}">${any?signed(c):"—"}</td>`:""}<td>${L.items.length>1?del(b+".items",i):""}</td></tr>
+<tr class="why"><td colspan="${L2?5:3}"><div class="whyin"><label for="${idOf(`${b}.items.${i}.why`)}">${L2?"↳ Reason for change <small>(unit cost × quantity, source)</small>":"↳ Service being added/increased"}</label>${ta(`${b}.items.${i}.why`,ph[3],1)}</div></td></tr>`}).join("")}
+<tr class="tot"><td>TOTAL</td>${L2?`<td class="num" data-l="FY27" id="${tag}27-${j}">${money(lt.f27)}</td>`:""}<td class="num" data-l="FY28" id="${tag}28-${j}">${money(lt.f28)}</td>${L2?`<td class="num" data-l="Change" id="mchg-${j}">${signed(lt.chg)}</td>`:""}<td></td></tr>
+</tbody></table></div>
+<button class="btn add rowadd" data-add="${b}.items">+ Add budget item</button></div>`}).join("")+
+  `<button class="btn p rowadd" data-add="${sec}">+ Add a budget line account (new table)</button>`;
+}
+
+function formHTML(){
+  const t=totals(S);
+  return `
+<section><h2>Instructions</h2>
+<p>Use this form to request your program's FY28 funding. Fill out the following sections for each budget (object code) you manage within your program.</p>
+<p><b>First,</b> the intent is to maintain the level of service we currently provide the citizens of Denton.</p>
+<p><b>Second,</b> we will consider requests to increase, or add, line item budgets based on increasing our level of service to the citizens. Include items that require the Department to meet new standards.</p>
+<p><b>Third,</b> supplemental requests will be evaluated. These are one-time asks that will not require an increase in your line item budget. Each supplemental request needs a 2-minute elevator pitch prepared for Command Staff.</p>
+<p>These budget requests will be evaluated and discussed during the first quarter Command Staff meeting in January. Be prepared to speak to your requests, and make plans to be available to attend.</p>
+<p>Command Staff can only fund what they can understand. Every dollar should trace to a budget item, a cost basis and a reason. Read the gold guidance box at the top of each section before you fill it in; you can collapse a box by clicking its title.</p>
+<details class="guide" open><summary>Have ready before you start</summary><ul><li>Your program budget <b>workbook</b> (budget items and FY27 amounts)</li><li>Every <b>HBU, object code and subledger</b> your program manages</li><li>Your <b>FY26 Program Appraisal</b> and the department <b>Strategic Plan</b></li><li><b>Vendor quotes</b> or price notices for any increase or purchase</li></ul>
+<p>Open this form directly in <b>Edge or Chrome</b>, not in a Teams or SharePoint preview. Your progress is kept as you go, but only on this computer and in this browser, so save your Excel file before switching computers. When you finish, follow <b>Section 7, Save and submit</b>.</p></details></section>
+
+<section><h2><span class="n">1</span>Program information</h2><details class="guide" open><summary>How to complete this section</summary><p>Enter the <span class="g">Program</span> name and <span class="g">Manager(s)</span>. Under <span class="g">Program accounts FY2027</span>, list <b>every</b> account your program is responsible for: one row per HBU / object code / subledger combination. Use <span class="g">+ Add account</span> for each additional row. Each object code listed here should appear as a table in Section 2.</p></details>
+<div class="grid2"><div><label class="f" for="f-program">Program</label>${inp("program","e.g. Hazmat")}</div><div><label class="f" for="f-managers">Manager(s)</label>${inp("managers","Names of program managers")}</div></div>
+<h3>Program accounts FY2027</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>HBU</th><th>Object code</th><th>Subledger</th><th></th></tr></thead><tbody>${S.accounts.map((a,i)=>`<tr><td data-l="HBU">${inp(`accounts.${i}.hbu`,i===0?"e.g. 320100 - Fire Operations":"","","HBU")}</td><td data-l="Object code">${inp(`accounts.${i}.obj`,i===0?"e.g. 7820 - Training":"","","Object code")}</td><td data-l="Subledger">${inp(`accounts.${i}.sub`,i===0?"e.g. 2574104 - Training Division":"","","Subledger")}</td><td>${S.accounts.length>1?del("accounts",i):""}</td></tr>`).join("")}</tbody></table></div>
+<button class="btn add rowadd" data-add="accounts">+ Add account</button>
+</section>
+
+<section><h2><span class="n">2</span>Line item budgets: maintaining level of service</h2><details class="guide" open><summary>How to complete this section</summary><ul><li>Create <b>one budget line account (table) for each object code</b>. Use <span class="g">+ Add a budget line account (new table)</span> for each additional object code.</li>
+<li><b>Budget items</b> are broad categories that describe what the money in that object code is spent on (for example, calibration gas, license renewals, uniforms). Build this list from the <b>Budget Items in your workbook</b>.</li>
+<li>Enter the <span class="g">FY27 amount</span> and the <span class="g">FY28 proposed</span> amount for each item. The <span class="g">Change</span> column calculates itself.</li>
+<li>For every change, complete <span class="g">Reason for change</span> with the math and the source: <b>unit cost × quantity</b>, and who set the price.</li>
+<li>The table <b>TOTAL</b> becomes your FY28 request for that line item. Include <b>only</b> what is needed to keep today's level of service; anything that adds service goes in Section 3 or 5.</li></ul>
+<div class="gnote"><b>Required:</b> enter the <b>Program account number</b> in the red box at the top of every table (it turns green when filled). The form will not save to Excel or PDF until each Section 2 table has one.</div>
+<div class="gex"><b>Strong entry:</b> "Software license renewals. FY27 $1,200, FY28 $1,800. Vendor renewal price increased $50 per license × 12 licenses = $600 (vendor notice dated 10/2026)." Weak entry: "Prices went up."</div></details>
+<p class="hint"><b>All budget item amounts in this section should be focused on maintaining the level of service provided by your program this year.</b> Do not include any amounts that would increase level of service in this section.</p>
+${lineTables("lines")}
+${S.lines.length>1?`<div class="scroll" style="margin-top:18px"><table><tbody><tr class="tot"><td>All Section 2 budget lines</td><td class="num">FY27 <span id="m27">${money(t.f27)}</span></td><td class="num">FY28 <span id="m28">${money(t.f28)}</span></td><td class="num">Change <span id="mchg">${signed(t.chg)}</span></td></tr></tbody></table></div>`:""}
+</section>
+
+<section><h2><span class="n">3</span>Line item budget: level of service increase</h2><details class="guide" open><summary>How to complete this section</summary><p>Create a budget line account for <b>each object code where you intend to add a level of service or a purchasing responsibility that was not in this year's budget</b>. These are services the department will continue to provide <b>every year</b>, so the amount becomes a permanent increase to that line item. <b>One-time purchases do not belong here</b>; they go in Section 5. Leave this section blank if you have no increase.</p>
+<ul><li>Enter the <b>Program account number</b> (required on any Section 3 table with entries), each <span class="g">Budget item</span>, its <span class="g">FY28 amount</span>, and the <span class="g">Service being added/increased</span>.</li>
+<li>Answer <span class="g">3A</span> what the program will do that it does not do today, <span class="g">3B</span> why it is needed and how, by whom and when it will be delivered, and <span class="g">3C</span> the measurable result for citizens or firefighters.</li></ul>
+<div class="gex"><b>Example:</b> CRR decides to buy CO detectors and install them in residents' homes. The department did not provide this service before, so it increases CRR's line item budget, and it increases the services the department provides to the City of Denton every year going forward.</div></details>
+${lineTables("los.lines")}
+<p class="hint" style="margin-top:18px">The answers to the following should be short and concise. We will follow up if we need more detail.</p>
+<label class="f" for="f-los-a">3A. Describe the new level of service <small>What will your program do that it does not do today?</small></label>${ta("los.a")}
+<label class="f" for="f-los-b">3B. Why is it needed, and how will it work? <small>Explain the gap or demand driving this request (call volume, growth, a new standard or mandate, or a recurring problem). Describe how you will deliver the new service, who will deliver it, and when it would start.</small></label>${ta("los.b","",4)}
+<label class="f" for="f-los-c">3C. What will change for citizens or firefighters? <small>State the measurable result, for example a response time, number of inspections, people trained, hours of coverage, or increase in firefighter safety.</small></label>${ta("los.c")}
+</section>
+
+<section><h2><span class="n">4</span>Justification for the line item request</h2><details class="guide" open><summary>How to complete this section</summary><p>Consider your <b>entire line item request as a whole</b>: maintaining service (Section 2) and increasing service (Section 3) together. Each answer should be a <b>short, concise paragraph</b> that answers the question as simply as possible.</p>
+<ul><li><span class="g">4A. FY26 Program Appraisal</span>: confirm your responsibilities and needs were addressed in the FY26 Program Appraisal. If you select No, explain why.</li>
+<li><span class="g">4B. Strategic Plan alignment</span>: pick the <b>goal</b>, then the <b>objective</b>, and state in one or two sentences how this funding helps the department meet it. Use <span class="g">+ Add another goal</span> if it supports more than one.</li>
+<li><span class="g">4C. Risk if not funded</span>: state the specific consequence to service, safety, compliance or cost, and cite any requirement that applies (NFPA, CPSE/CFAI, ISO, state law).</li></ul></details>
+<p class="hint">Answer these for everything in Sections 2 and 3 together.</p>
+<label class="f">4A. FY26 Program Appraisal <small>Was this request identified in your FY26 Program Appraisal?</small></label>${apprBlock("just")}
+<label class="f">4B. Strategic Plan alignment <small>Name the goal and objective it supports and explain how this funding helps the department meet it.</small></label>${alignTable("just.align")}
+<label class="f" for="f-just-risk">4C. Risk if not funded <small>What happens to service, safety, compliance or cost if this is not funded? Include any legal, accreditation or standard requirement (for example NFPA, CPSE/CFAI, ISO, state law).</small></label>${ta("just.risk")}
+</section>
+
+<section><h2><span class="n">5</span>Supplemental requests (one-time)</h2><details class="guide" open><summary>How to complete this section</summary><p>Use a supplemental request for a <b>one-time acquisition</b> (equipment, technology or a start-up cost) that will increase or improve your program's level of service. The purchase price is funded once and <b>should not be carried forward into future line item requests</b>. If the item creates recurring costs, such as maintenance, licensing, subscriptions or consumables, identify them under <b>Ongoing costs</b>; those costs may justify a corresponding line item adjustment in future years. There is no limit; add one card per request with <span class="g">+ Add another supplemental request</span>. For each request:</p>
+<ol><li><span class="g">Priority rank</span>: rank every request; 1 = highest. Do not repeat a rank.</li>
+<li><span class="g">One-time cost</span> and <span class="g">Ongoing costs</span> per year (maintenance, licenses, subscriptions), so Command Staff can see any future impact.</li>
+<li><span class="g">Quote or estimate attached</span>: have a <b>current quote saved</b> to back up the cost.</li>
+<li><span class="g">What are you requesting?</span> Item, quantity, vendor and specification. <span class="g">How will it increase or improve service?</span> The measurable change.</li>
+<li><span class="g">FY26 Program Appraisal</span>, <span class="g">Strategic Plan alignment</span> and <span class="g">Risk if not funded</span>: answer as in Section 4, for this request only.</li>
+<li><span class="g">Elevator pitch (2 minutes)</span>: about 260 words; the counter turns red when you go over. Say what you need, what it costs, and why it should be a department priority. Write it to be <b>spoken</b> to Command Staff.</li></ol></details>
+<p class="hint">Use a supplemental request for a one-time purchase or project that will increase or improve your level of service, such as equipment, technology or a start-up cost. There is no limit on how many you submit. Rank them in priority order (1 = highest).</p>
+${S.sups.map((x,i)=>{const b=`sups.${i}`;return `<div class="sup"><header><h3>Supplemental request #${i+1}${has(x.title)?": "+esc(x.title):""}</h3>${S.sups.length>1&&!ro?`<button class="btn" data-del="sups" data-i="${i}">Remove</button>`:""}</header>
+<div class="grid2"><div><label class="f" for="${idOf(b+".title")}">Request title</label>${inp(b+".title")}</div><div><label class="f" for="${idOf(b+".rank")}">Priority rank</label>${inp(b+".rank",String(i+1),"num")}</div>
+<div><label class="f" for="${idOf(b+".cost")}">One-time cost ($)</label>${inp(b+".cost","0.00","num")}</div><div><label class="f" for="${idOf(b+".ongoing")}">Ongoing costs it will create ($ per year) <small>Maintenance, licenses, subscriptions</small></label>${inp(b+".ongoing","0.00","num")}</div></div>
+${radio(b+".quote","yes","Quote or estimate attached")}
+<label class="f" for="${idOf(b+".what")}">What are you requesting?</label>${ta(b+".what")}
+<label class="f" for="${idOf(b+".how")}">How will it increase or improve service?</label>${ta(b+".how")}
+<label class="f">FY26 Program Appraisal <small>Was this request identified in your FY26 Program Appraisal?</small></label>${apprBlock(b)}
+<label class="f">Strategic Plan alignment</label>${alignTable(b+".align")}
+<label class="f" for="${idOf(b+".risk")}">Risk if not funded</label>${ta(b+".risk")}
+<label class="f" for="${idOf(b+".pitch")}">Elevator pitch (2 minutes) <small>The pitch you will give Command Staff for this request.</small></label>${pitch(b+".pitch")}</div>`}).join("")}
+<button class="btn p rowadd" data-add="sups">+ Add another supplemental request</button>
+</section>
+
+<section><h2><span class="n">6</span>Request summary</h2><details class="guide" open><summary>Final review</summary><p>This table and the <b>FY28 request</b> panel total your request by account and type automatically. Before saving, check that the totals match your workbook, every table has its account number, each change has a reason, and every supplemental is ranked and fully answered.</p></details>
+<div class="scroll"><table class="stack"><thead><tr><th>Request</th><th>Type</th><th style="text-align:right">FY28 amount</th></tr></thead><tbody id="sumBody">${summaryRows(t)}</tbody></table></div>
+</section>
+<section class="final"><h2><span class="n">7</span>Save and submit</h2>
+<ol class="steps"><li>Press <span class="g" style="color:var(--goldtx);font-weight:700">Save as Excel</span> (in the panel on the right, or below the form on a phone or narrow window). The file saves to your <b>Downloads</b> folder as <b>FY28-Budget-Proposal-<i>YourProgram</i>.xlsx</b>. If the form stops you, enter the missing program account number it points to.</li>
+<li>Go to your program's <b>SharePoint site</b> and open (or create) the folder labeled <span class="folder">FY 2028 Proposal</span>.</li>
+<li><b>Upload the Excel file</b> to that folder, and save your supporting quotes in the same folder.</li>
+<li><b>Email the completed spreadsheet to Stacy Fruge.</b></li></ol>
+<p class="hint">Start a new blank form clears every field, so save your Excel file before using it.</p>
+</section>`;
+}
+const hdName=(L,j)=>has(L.acct)?"Program account "+esc(L.acct.trim()):"Budget line "+(j+1)+" (enter the program account number)";
+const akey=a=>String(a||"").trim().toLowerCase().replace(/\s+/g,"");
+function groups(){
+  const maint=S.lines.map((L,j)=>({name:has(L.acct)?L.acct.trim():`Section 2, table ${j+1} (no account #)`,k:has(L.acct)?akey(L.acct):"m"+j,v:lineTot(L).f28}));
+  const los=S.los.lines.map((L,j)=>{const lt=lineTot(L);return{name:has(L.acct)?L.acct.trim():`Section 3, table ${j+1} (no account #)`,k:has(L.acct)?akey(L.acct):"l"+j,v:lt.f28,used:L.items.some(r=>has(r.item)||has(r.fy28))||has(L.acct)}}).filter(x=>x.used);
+  const rec=[];const idx={};
+  maint.concat(los).forEach(x=>{if(!(x.k in idx)){idx[x.k]=rec.length;rec.push({name:x.name,v:0})}rec[idx[x.k]].v+=x.v});
+  return{maint,los,rec};
+}
+function summaryRows(t){
+  const g=groups();
+  return g.maint.map(x=>`<tr><td data-l="Request">Line item FY28 maintenance: ${esc(x.name)}</td><td data-l="Type">Recurring</td><td class="calc" data-l="Amount">${money(x.v)}</td></tr>`).join("")+
+  g.los.map(x=>`<tr><td data-l="Request">Level of service increase: ${esc(x.name)}</td><td data-l="Type">Recurring</td><td class="calc" data-l="Amount">${signed(x.v)}</td></tr>`).join("")+
+  `${S.sups.map((x,i)=>`<tr><td data-l="Request">Supplemental #${i+1}${has(x.title)?": "+esc(x.title):""}</td><td data-l="Type">One-time</td><td class="calc" data-l="Amount">${money(t.sups[i])}</td></tr>`).join("")}
+<tr class="tot"><td colspan="2">Total FY28 request</td><td class="num">${money(t.grand)}</td></tr>`;
+}
+function oldSummaryRows(t){
+  return `<tr><td data-l="Request">Line item budgets, FY28 total (Section 2)</td><td data-l="Type">Recurring</td><td class="calc" data-l="Amount">${money(t.f28)}</td></tr>
+<tr><td data-l="Request">Level of service increase (Section 3)</td><td data-l="Type">Recurring</td><td class="calc" data-l="Amount">${money(t.los)}</td></tr>
+${S.sups.map((x,i)=>`<tr><td data-l="Request">Supplemental #${i+1}${has(x.title)?": "+esc(x.title):""}</td><td data-l="Type">One-time</td><td class="calc" data-l="Amount">${money(t.sups[i])}</td></tr>`).join("")}
+<tr class="tot"><td colspan="2">Total FY28 request</td><td class="num">${money(t.grand)}</td></tr>`;
+}
+function sideHTML(t){
+  const g=groups();const R=(x,f)=>`<div class="row ind"><span>${esc(x.name)}</span><span>${f(x.v)}</span></div>`;
+  return `<div class="card"><h3>FY28 request</h3>
+<div class="row hd"><span>Line item FY28 maintenance</span></div>${g.maint.map(x=>R(x,money)).join("")}
+<div class="row hd"><span>Level of service increase</span></div>${g.los.length?g.los.map(x=>R(x,signed)).join(""):'<div class="row ind"><span>None requested</span><span>$0.00</span></div>'}
+<div class="row hd"><span>New recurring total by account</span></div>${g.rec.map(x=>R(x,money)).join("")}
+<div class="row hd"><span>Supplemental (one-time)</span></div><div class="row ind"><span>${S.sups.length} request${S.sups.length===1?"":"s"}</span><span>${money(t.supT)}</span></div>
+<div class="row g"><span>Total request</span><span>${money(t.grand)}</span></div></div>`;
+}
+function actionsHTML(sfx=""){
+  return `<div class="actions"><button class="btn p" id="xl${sfx}">Save as Excel</button><button class="btn p" id="submit${sfx}">Save as PDF</button><button class="btn" id="reset${sfx}">Start a new blank form</button></div><div class="status" id="st${sfx}" role="status">${esc(lastSaved)}</div>`;
+}
+const setTxt=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+function refreshCalc(){
+  const t=totals(S);
+  S.lines.forEach((L,j)=>{const lt=lineTot(L);setTxt("m27-"+j,money(lt.f27));setTxt("m28-"+j,money(lt.f28));setTxt("mchg-"+j,signed(lt.chg));
+    L.items.forEach((r,i)=>{const el=document.querySelector(`[data-chg="${j}-${i}"]`);if(!el)return;const c=n(r.fy28)-n(r.fy27);el.textContent=(has(r.fy27)||has(r.fy28))?signed(c):"—";el.className="calc "+(c<0?"neg":c>0?"pos":"")})});
+  S.los.lines.forEach((L,j)=>{const lt=lineTot(L);setTxt("l27-"+j,money(lt.f27));setTxt("l28-"+j,money(lt.f28))});
+  setTxt("m27",money(t.f27));setTxt("m28",money(t.f28));setTxt("mchg",signed(t.chg));
+  setTxt("barTot",money(t.grand));
+  const sb=$("#sumBody");if(sb)sb.innerHTML=summaryRows(t);
+  const sd=$("#sideCard");if(sd)sd.innerHTML=sideHTML(t);
+}
+function render(){
+  const app=$("#app");
+  $("#bar").hidden=view!=="mine";
+  const t=totals(S);
+  const head=openPid?`<div style="margin-bottom:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="back">← All submissions</button><button class="btn" id="dlRev">Download this proposal</button></div>`:"";
+  app.innerHTML=`<div class="wrap form ${ro?"ro":""}"><div>${head}${formHTML()}${ro?"":`<div class="mobile-actions">${actionsHTML("m")}</div>`}</div><aside class="side"><div id="sideCard">${sideHTML(t)}</div>${actionsHTML()}</aside></div>`;
+  setTxt("barTot",money(t.grand));
+}
+
+/* events */
+document.addEventListener("input",e=>{
+  const k=e.target.dataset.k;if(!k||ro)return;
+  setP(S,k,e.target.value);
+  if(/^(lines|los\.lines)\.\d+\.acct$/.test(k)){const base=k.replace(/\.acct$/,"");const h=document.querySelector(`[data-hd="${base}"]`);if(h)h.innerHTML=hdName(getP(S,base),+base.split(".").slice(-1)[0]);const ab=document.querySelector(`[data-ab="${base}"]`);if(ab)ab.classList.toggle("ok",has(e.target.value))}
+  const wc=document.querySelector(`[data-wc="${k}"]`);if(wc){const w=words(e.target.value);wc.textContent=`${w} of about ${PITCH_WORDS} words (2 minutes spoken)`;wc.className="wc"+(w>PITCH_WORDS?" over":"")}
+  if(e.target.dataset.re){setP(S,k.replace(/\.goal$/,".obj"),"");render()}
+  else if(e.target.type==="radio")render();
+  else refreshCalc();
+  saveLocal();
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.add&&!ro){const k=b.dataset.add;const L=getP(S,k);
+    L.push(k==="accounts"?{hbu:"",obj:"",sub:""}:/\.items$/.test(k)?blankItem():k==="lines"?blankLine():k==="los.lines"?blankLine(3):k==="sups"?blankSup():blankAlign());
+    render();saveLocal();return}
+  if(b.dataset.del&&!ro){getP(S,b.dataset.del).splice(+b.dataset.i,1);render();saveLocal();return}
+  const id=b.id.replace(/m$/,"");
+  if(id==="submit")submit();
+  if(id==="xl")saveExcel();
+  if(id==="reset"){if(b.dataset.sure){S=blank();render();saveLocal()}else{b.dataset.sure="1";b.textContent="Press again to clear every field";setTimeout(()=>{b.textContent="Start a new blank form";delete b.dataset.sure},4000)}}
+  
+  
+  
+  
+  document.querySelectorAll("#tabs button").forEach(x=>x.setAttribute("aria-pressed",String((x.id==="tMine")===(view==="mine"&&!openPid))));
+});
+let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+function saveLocal(){
+  try{localStorage.setItem(DRAFT,JSON.stringify(S));lastSaved="Progress saved in this browser "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"."}catch(e){lastSaved="This browser isn't keeping your progress. Save as Excel or PDF before closing."}
+  document.querySelectorAll("#st,#stm").forEach(x=>x.textContent=lastSaved);
+}
+function showStatus(m){lastSaved=m;document.querySelectorAll("#st,#stm").forEach(x=>x.textContent=m)}
+function missing(){
+  const miss=[];if(!has(S.program))miss.push("Program");if(!has(S.managers))miss.push("Manager(s)");
+  if(!S.lines.some(L=>L.items.some(r=>has(r.item))))miss.push("at least one Section 2 budget item");
+  const need=[["title","request title"],["cost","one-time cost"],["what","what you are requesting"],["how","how it improves service"],["appr","FY26 Program Appraisal answer"],["risk","risk if not funded"],["pitch","elevator pitch"]];
+  S.sups.forEach((x,i)=>{const started=i>0||need.some(([k])=>has(x[k]))||has(x.ongoing);if(!started)return;
+    const m=need.filter(([k])=>!has(x[k])).map(([,l])=>l);if(x.appr==="no"&&!has(x.apprRef))m.push("why it was not in the FY26 Program Appraisal");if(!x.align.some(a=>a.goal&&a.obj&&has(a.how)))m.push("Strategic Plan goal, objective and explanation");
+    if(m.length)miss.push(`Supplemental #${i+1}: ${m.join(", ")}`)});
+  return miss;
+}
+function submit(){
+  if(acctBlocked())return;
+  $("#print").innerHTML=printable(S);
+  showStatus("In the print window, choose \"Save as PDF\" as the printer. Then upload your Excel file to the FY 2028 Proposal folder on your SharePoint site and email it to Stacy Fruge.");
+  if(framed){showStatus("Save as PDF doesn't work in this preview. Download the file (in Teams: \"...\" menu, then Download) and open it in Edge or Chrome.");return}
+  try{window.print()}catch(e){showStatus("This viewer blocked printing. Download the file and open it in Edge or Chrome.")}
+}
+function printable(s){
+  const t=totals(s);const P=x=>`<p>${has(x)?esc(x):"<i>(blank)</i>"}</p>`;const al=a=>a.filter(r=>r.goal).map(r=>`<li>Goal ${r.goal}${r.obj?", objective "+r.obj:""}: ${esc(r.how)}</li>`).join("")||"<li><i>(none)</i></li>";
+  const tbl=(ls,chg)=>ls.map((L,j)=>{const lt=lineTot(L);return `<h3>Budget line ${j+1}: ${esc(L.acct)}</h3><table><tr><th>Budget item</th>${chg?'<th class="r">FY27</th>':""}<th class="r">FY28</th>${chg?'<th class="r">Change</th>':""}<th>${chg?"Reason":"Service being added/increased"}</th></tr>${L.items.filter(r=>has(r.item)||(chg&&has(r.fy27))||has(r.fy28)).map(r=>`<tr><td>${esc(r.item)}</td>${chg?`<td class="r">${money(n(r.fy27))}</td>`:""}<td class="r">${money(n(r.fy28))}</td>${chg?`<td class="r">${signed(n(r.fy28)-n(r.fy27))}</td>`:""}<td>${esc(r.why)}</td></tr>`).join("")}<tr class="t"><td>TOTAL</td>${chg?`<td class="r">${money(lt.f27)}</td>`:""}<td class="r">${money(lt.f28)}</td>${chg?`<td class="r">${signed(lt.chg)}</td>`:""}<td></td></tr></table>`}).join("");
+  return `<h1>FY28 Program Budget Proposal</h1><p><b>Program:</b> ${esc(s.program)}<br><b>Manager(s):</b> ${esc(s.managers)}<br><b>Prepared:</b> ${new Date().toLocaleDateString()}</p>
+<table><tr><th>HBU</th><th>Object code</th><th>Subledger</th></tr>${s.accounts.map(a=>`<tr><td>${esc(a.hbu)}</td><td>${esc(a.obj)}</td><td>${esc(a.sub)}</td></tr>`).join("")}</table>
+<h2>2. Line item budgets: maintaining level of service</h2>${tbl(s.lines,true)}<p><b>Section 2 total:</b> FY27 ${money(t.f27)}, FY28 ${money(t.f28)}, change ${signed(t.chg)}</p>
+<h2>3. Line item budget: level of service increase</h2>${tbl(s.los.lines,false)}${(()=>{const g=groups();return `<h3>New recurring total by program account</h3><table><tr><th>Program account</th><th class="r">FY28 maintenance</th><th class="r">Service increase</th><th class="r">New recurring total</th></tr>${g.rec.map(r=>{const m=g.maint.filter(x=>x.name===r.name||akey(x.name)===akey(r.name)).reduce((a,x)=>a+x.v,0),l=g.los.filter(x=>x.name===r.name||akey(x.name)===akey(r.name)).reduce((a,x)=>a+x.v,0);return `<tr><td>${esc(r.name)}</td><td class="r">${money(m)}</td><td class="r">${signed(l)}</td><td class="r">${money(r.v)}</td></tr>`}).join("")}</table>`})()}
+<h3>3A. New level of service</h3>${P(s.los.a)}<h3>3B. Why needed and how it will work</h3>${P(s.los.b)}<h3>3C. Change for citizens or firefighters</h3>${P(s.los.c)}
+<h2>4. Justification (line item)</h2><p><b>In FY26 Program Appraisal:</b> ${esc(s.just.appr||"not answered")}${s.just.appr==="no"?" ("+esc(s.just.apprRef)+")":""}</p><b>Strategic Plan</b><ul>${al(s.just.align)}</ul><h3>Risk if not funded</h3>${P(s.just.risk)}
+<h2>5. Supplemental requests</h2>${s.sups.map((x,i)=>`<h3>#${i+1} ${esc(x.title)} (rank ${esc(x.rank||i+1)}): ${money(n(x.cost))} one-time, ${money(n(x.ongoing))}/yr ongoing</h3><p><b>Quote attached:</b> ${x.quote==="yes"?"yes":"no"}</p><b>Request</b>${P(x.what)}<b>Service improvement</b>${P(x.how)}<p><b>In FY26 Program Appraisal:</b> ${esc(x.appr||"not answered")}${x.appr==="no"?" ("+esc(x.apprRef)+")":""}</p><b>Strategic Plan</b><ul>${al(x.align)}</ul><b>Risk if not funded</b>${P(x.risk)}<b>Elevator pitch</b>${P(x.pitch)}`).join("")}
+<h2>6. Summary</h2><table>${summaryRows(t).replace(/ data-l="[^"]*"/g,"").replace(/class="calc"|class="num"/g,'class="r"').replace(/<tr class="tot">/,'<tr class="t">')}</table>`;
+}
+function saveFile(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const slug=()=>String(S.program||"Program").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"Program";
+/* ---- Excel (.xlsx) export, built in the browser with no add-ons ---- */
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+function zip(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;
+  const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+  for(const[name,str]of files){const nb=te.encode(name),d=te.encode(str),c=CRC(d);
+    const h=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);
+    parts.push(h,nb,d);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+    off+=h.length+nb.length+d.length}
+  const cs=cen.reduce((a,x)=>a+x.length,0);
+  return new Blob([...parts,...cen,new Uint8Array([...u32(0x06054b50),0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+const xe=s=>String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const col=i=>{let s="";i++;while(i){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=(i-m-1)/26}return s};
+/* styles: 1 bold, 2 money, 3 bold money, 4 wrap text, 5 table header, 6 section title, 7 sheet title */
+function sheetXML(rows,widths){
+  const body=rows.map((r,ri)=>`<row r="${ri+1}">${(r||[]).map((c,ci)=>{if(c==null||c==="")return"";const o=typeof c==="object"?c:{v:c};const ref=col(ci)+(ri+1),s=o.s?` s="${o.s}"`:"";
+    if(o.f)return `<c r="${ref}"${s}><f>${xe(o.f)}</f><v>${+o.v||0}</v></c>`;
+    if(typeof o.v==="number")return `<c r="${ref}"${s}><v>${o.v}</v></c>`;
+    return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`}).join("")}</row>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${body}</sheetData></worksheet>`}
+function buildXlsx(s){
+  const t=totals(s),g=groups(),T=x=>({v:has(x)?String(x).trim():"",s:4}),M=v=>({v,s:2});
+  const R=[[{v:"FY28 Program Budget Proposal",s:7}],["Program",{v:s.program,s:1}],["Manager(s)",s.managers],["Prepared",new Date().toLocaleDateString()],[],
+    [{v:"Program accounts",s:6}],[{v:"HBU",s:5},{v:"Object code",s:5},{v:"Subledger",s:5}],...s.accounts.map(a=>[a.hbu,a.obj,a.sub]),[]];
+  const L=[["Program","Manager(s)","Section","Program account","Budget item","FY27","FY28","Change","Reason for change / service being added"].map(v=>({v,s:5}))];
+  const tables=(ls,chg)=>ls.forEach((Ln,j)=>{const its=Ln.items.filter(r=>has(r.item)||(chg&&has(r.fy27))||has(r.fy28));if(!chg&&!its.length&&!has(Ln.acct))return;
+    R.push([{v:"Program account",s:1},{v:has(Ln.acct)?Ln.acct:"(not entered)",s:1}]);
+    R.push(chg?["",{v:"Budget item",s:5},{v:"FY27",s:5},{v:"FY28 proposed",s:5},{v:"Change",s:5},{v:"Reason for change",s:5}]:["",{v:"Budget item",s:5},"",{v:"FY28 amount",s:5},"",{v:"Service being added/increased",s:5}]);
+    const first=R.length+1;
+    its.forEach(r=>{const a=n(r.fy27),b=n(r.fy28),rn=R.length+1;
+      R.push(chg?["",T(r.item),M(a),M(b),{f:`D${rn}-C${rn}`,v:b-a,s:2},T(r.why)]:["",T(r.item),"",M(b),"",T(r.why)]);
+      L.push([s.program,s.managers,chg?"2. Maintenance":"3. Service increase",Ln.acct,r.item,chg?M(a):"",M(b),chg?M(b-a):"",{v:r.why||"",s:4}])});
+    const last=R.length,lt=lineTot(Ln),sm=c=>its.length?`SUM(${c}${first}:${c}${last})`:"0";
+    R.push(chg?["",{v:"TOTAL",s:1},{f:sm("C"),v:lt.f27,s:3},{f:sm("D"),v:lt.f28,s:3},{f:sm("E"),v:lt.f28-lt.f27,s:3}]:["",{v:"TOTAL",s:1},"",{f:sm("D"),v:lt.f28,s:3}],[])});
+  R.push([{v:"2. Line item budgets: maintaining level of service",s:6}]);tables(s.lines,true);
+  R.push([{v:"3. Line item budget: level of service increase",s:6}]);tables(s.los.lines,false);
+  R.push([{v:"3A. New level of service",s:1},T(s.los.a)],[{v:"3B. Why needed and how it will work",s:1},T(s.los.b)],[{v:"3C. Change for citizens or firefighters",s:1},T(s.los.c)],[]);
+  R.push([{v:"New recurring total by program account",s:6}],[{v:"Program account",s:5},"",{v:"FY28 maintenance",s:5},{v:"Service increase",s:5},{v:"New recurring total",s:5}]);
+  g.rec.forEach(r=>{const same=x=>akey(x.name)===akey(r.name),m=g.maint.filter(same).reduce((a,x)=>a+x.v,0),l=g.los.filter(same).reduce((a,x)=>a+x.v,0);R.push([r.name,"",M(m),M(l),{v:r.v,s:3}])});
+  const al=a=>a.filter(r=>r.goal).map(r=>`Goal ${r.goal}${r.obj?", objective "+r.obj:""}: ${r.how||""}`).join("\n");
+  const appr=(v,ref)=>(v||"not answered")+(v==="no"&&has(ref)?" ("+ref+")":"");
+  R.push([],[{v:"4. Justification (line item)",s:6}],[{v:"In FY26 Program Appraisal",s:1},T(appr(s.just.appr,s.just.apprRef))],[{v:"Strategic Plan alignment",s:1},T(al(s.just.align))],[{v:"Risk if not funded",s:1},T(s.just.risk)],[]);
+  R.push([{v:"5. Supplemental requests (one-time)",s:6}]);
+  s.sups.forEach((x,i)=>{R.push([{v:`Supplemental #${i+1}`,s:1},{v:x.title||"",s:1}],["Priority rank",x.rank||String(i+1)],["One-time cost",M(n(x.cost))],["Ongoing cost per year",M(n(x.ongoing))],["Quote attached",x.quote==="yes"?"yes":"no"],
+    ["What is requested",T(x.what)],["How it improves service",T(x.how)],["In FY26 Program Appraisal",T(appr(x.appr,x.apprRef))],["Strategic Plan alignment",T(al(x.align))],["Risk if not funded",T(x.risk)],["Elevator pitch",T(x.pitch)],[]);
+    if(has(x.title)||n(x.cost))L.push([s.program,s.managers,"5. Supplemental (one-time)","",x.title,"",M(n(x.cost)),"",{v:x.what||"",s:4}])});
+  R.push([{v:"6. Request summary",s:6}],[{v:"Request",s:5},{v:"Type",s:5},"",{v:"Amount",s:5}]);
+  g.maint.forEach(x=>R.push(["Line item FY28 maintenance: "+x.name,"Recurring","",M(x.v)]));
+  g.los.forEach(x=>R.push(["Level of service increase: "+x.name,"Recurring","",M(x.v)]));
+  s.sups.forEach((x,i)=>R.push([`Supplemental #${i+1}${has(x.title)?": "+x.title:""}`,"One-time","",M(t.sups[i])]));
+  R.push([{v:"Total FY28 request",s:1},"","",{v:t.grand,s:3}]);
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="&quot;$&quot;#,##0.00"/></numFmts><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="13"/><color rgb="FFB3121A"/><name val="Calibri"/></font><font><b/><sz val="16"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFB3121A"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="8"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" applyNumberFormat="1" applyFont="1"/><xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf><xf fontId="2" fillId="2" applyFont="1" applyFill="1"/><xf fontId="3" applyFont="1"/><xf fontId="4" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+  return zip([["[Content_Types].xml",ct],
+    ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Proposal" sheetId="1" r:id="rId1"/><sheet name="Line Items" sheetId="2" r:id="rId2"/></sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml",styles],["xl/worksheets/sheet1.xml",sheetXML(R,[38,48,15,15,15,48])],["xl/worksheets/sheet2.xml",sheetXML(L,[24,22,24,30,36,14,14,14,50])]])}
+function acctBlocked(){
+  const used=L=>L.items.some(r=>has(r.item)||has(r.fy27)||has(r.fy28));
+  const miss=[];S.lines.forEach((L,j)=>{if(!has(L.acct))miss.push("Section 2, table "+(j+1))});S.los.lines.forEach((L,j)=>{if(used(L)&&!has(L.acct))miss.push("Section 3, table "+(j+1))});
+  if(!miss.length)return false;
+  showStatus("Enter the program account number for: "+miss.join(", ")+". It's in the red box at the top of each table.");const k=S.lines.findIndex(L=>!has(L.acct));const el=document.getElementById(k>=0?"f-lines-"+k+"-acct":"f-los-lines-"+S.los.lines.findIndex(L=>used(L)&&!has(L.acct))+"-acct");if(el){el.scrollIntoView({block:"center"});el.focus()}return true}
+function saveExcel(){
+  if(acctBlocked())return;
+  const name="FY28-Budget-Proposal-"+slug()+".xlsx";
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(buildXlsx(S));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){showStatus("The Excel file couldn't be created in this viewer. Download the form and open it in Edge or Chrome.");return}
+  showStatus(framed?"If no file appeared, this preview blocked the download. Download the form (in Teams: \"...\" menu, then Download) and open it in Edge or Chrome.":"Saved "+name+" to your Downloads folder. Upload it to the FY 2028 Proposal folder on your SharePoint site, then email it to Stacy Fruge.")}
+
+window.addEventListener("beforeprint",()=>{if(!$("#print").innerHTML)$("#print").innerHTML=printable(S)});
+window.addEventListener("afterprint",()=>{$("#print").innerHTML=""});
+render();
+if(framed)document.getElementById("warn").hidden=false;
+}
+</script>
+</body></html>
